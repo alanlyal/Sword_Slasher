@@ -56,4 +56,8 @@ public class CoinManager : MonoBehaviour
         coinAmount = Mathf.Max(0, amount);
         UpdateCoinCount();
     }
+    public void ResetCoins()
+    {
+        SetCoins(startingCoins);
+    }
 }
