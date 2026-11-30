@@ -18,4 +18,6 @@ public class PlayerData
     public List<string> upgrades = new();
     public string username = "Player";
     public int swordType = 0;
+    public int coins = 0;
+    public List<string> cosmeticsBought = new();
 }
