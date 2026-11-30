@@ -21,4 +21,5 @@ MonoBehaviour:
   - type: 1
     targetValue: 100
     label: 
-  rewards: []
+  rewards:
+  - {fileID: 11400000, guid: 4c34739e42289864d83ac94d6367657b, type: 2}

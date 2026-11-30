@@ -9,9 +9,22 @@ public class CoinManager : MonoBehaviour
     [SerializeField] private int startingCoins = 0;
     [SerializeField] private TMPro.TMP_Text coinCountTxt;
 
+    private static CoinManager instance;
+    public static CoinManager Instance
+    {
+        get
+        {
+            if (instance != null) { return instance; }
+            instance = FindAnyObjectByType(typeof(CoinManager)) as CoinManager;
+            if (instance == null) { Debug.Log("CoinManager not found"); }
+
+            return instance;
+        }
+    }
+
     public void Start()
     {
-       
+
         UpdateCoinCount();
     }
 
