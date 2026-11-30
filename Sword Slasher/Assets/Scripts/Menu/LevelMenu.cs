@@ -16,6 +16,7 @@ public class LevelMenu : MonoBehaviour
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private GameObject QuestPanel;
     [SerializeField] private GameObject LeaderBoardPanel;
+    [SerializeField] private GameObject ShopPanel;
     [SerializeField] private GameObject ExtraPanel;
 
     [Header("Audio")]
@@ -187,6 +188,7 @@ public class LevelMenu : MonoBehaviour
         customizationPanel.SetActive(false);
         QuestPanel.SetActive(false);
         LeaderBoardPanel.SetActive(false);
+        ShopPanel.SetActive(false);
         Time.timeScale = 0f;
         Cursor.visible = true;
     }
@@ -244,6 +246,7 @@ public class LevelMenu : MonoBehaviour
         LeaderBoardPanel.SetActive(false);
         optionPanel.SetActive(false);
         statPanel.SetActive(false);
+        ShopPanel.SetActive(false);
         Time.timeScale = 0f;
         Cursor.visible = true;
     }
@@ -266,6 +269,7 @@ public class LevelMenu : MonoBehaviour
         LeaderBoardPanel.SetActive(true);
         optionPanel.SetActive(false);
         statPanel.SetActive(false);
+        ShopPanel.SetActive(false);
         Time.timeScale = 0f;
         Cursor.visible = true;
     }
@@ -278,6 +282,14 @@ public class LevelMenu : MonoBehaviour
         gamePanel.SetActive(true);
         Time.timeScale = 1f;
         Cursor.visible = false;
+    }
+
+    public void OpenShopPanel()
+    {
+        QuestPanel.SetActive(false);
+        statPanel.SetActive(false);
+        LeaderBoardPanel.SetActive(false);
+        ShopPanel.SetActive(true);
     }
 
     public void OpenExtraPanel()
@@ -295,6 +307,7 @@ public class LevelMenu : MonoBehaviour
         QuestPanel.SetActive(false);
         LeaderBoardPanel.SetActive(false);
         statPanel.SetActive(false);
+        ShopPanel.SetActive(false);
         gamePanel.SetActive(true);
         Time.timeScale = 1f;
         Cursor.visible = false;

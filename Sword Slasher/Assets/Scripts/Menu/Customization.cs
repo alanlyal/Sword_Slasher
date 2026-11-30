@@ -1,14 +1,35 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using UnityEngine.UIElements;
+using Button = UnityEngine.UI.Button;
 
 public class Customization : MonoBehaviour
 {
     [Header("Customizable Sprites")]
     [SerializeField] private GameObject option1;
     [SerializeField] private GameObject option2;
+    [SerializeField] private GameObject bucketButton;
+    [SerializeField] private GameObject noteButton;
     
     [Header("Sword Options")]
     [SerializeField] private Animator swordAnimator;
+    [SerializeField] private GameObject metalSwordButton;
+
+    private bool bucketBought = false;
+    private bool noteBought = false;
+    private bool metalSwordBought = false;
+
+    [Header("Shop Settings")]
+    [SerializeField] private int bucketPrice;
+    [SerializeField] private int notePrice;
+    [SerializeField] private int metalSwordPrice;
+    [SerializeField] private GameObject bucketPurchaseButton;
+    [SerializeField] private GameObject notePurchaseButton;
+    [SerializeField] private GameObject metalSwordPurchaseButton;
+    [SerializeField] private TextMeshProUGUI shopResponse;
     
     //for saving 
     private int selectedOption;
@@ -23,6 +44,64 @@ public class Customization : MonoBehaviour
         else
         {
             EnableNone();
+            EnableWoodSword();
+        }
+
+        bucketButton.GetComponent<Button>().interactable = false;
+        noteButton.GetComponent<Button>().interactable = false;
+        metalSwordButton.GetComponent<Button>().interactable = false;
+
+        bucketPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchase: {bucketPrice} Coins";
+        notePurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchase: {notePrice} Coins";
+        metalSwordPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchase: {metalSwordPrice} Coins";
+        shopResponse.text = "";
+    }
+
+    public void PurchaseBucket()
+    {
+        if (CoinManager.Instance.SpendCoins(bucketPrice))
+        {
+            bucketBought = true;
+            bucketButton.GetComponent<Button>().interactable = true;
+            bucketPurchaseButton.GetComponent<Button>().interactable = false;
+            bucketPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchased!";
+            StartCoroutine(PurchaseSuccess(4));
+        }
+        else
+        {
+            StartCoroutine(PurchaseFail(4));
+        }
+    }
+
+    public void PurchaseNote()
+    {
+        if (CoinManager.Instance.SpendCoins(notePrice))
+        {
+            noteBought = true;
+            noteButton.GetComponent<Button>().interactable = true;
+            notePurchaseButton.GetComponent<Button>().interactable = false;
+            notePurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchased!";
+            StartCoroutine(PurchaseSuccess(4));
+        }
+        else
+        {
+            StartCoroutine(PurchaseFail(4));
+        }
+    }
+
+    public void PurchaseMetalSword()
+    {
+        if (CoinManager.Instance.SpendCoins(metalSwordPrice))
+        {
+            metalSwordBought = true;
+            metalSwordButton.GetComponent<Button>().interactable = true;
+            metalSwordPurchaseButton.GetComponent<Button>().interactable = false;
+            metalSwordPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchased!";
+            StartCoroutine(PurchaseSuccess(4));
+        }
+        else
+        {
+            StartCoroutine(PurchaseFail(4));
         }
     }
 
@@ -35,6 +114,7 @@ public class Customization : MonoBehaviour
 
     public void EnableOption1()
     {
+        if (!bucketBought) return;
         selectedOption = 1;
         option1.SetActive(true);
 
@@ -43,6 +123,7 @@ public class Customization : MonoBehaviour
 
     public void EnableOption2()
     {
+        if (!noteBought) return;
         selectedOption = 2;
         option1.SetActive(false);
 
@@ -58,6 +139,7 @@ public class Customization : MonoBehaviour
 
     public void EnableMetalSword()
     {
+        if (!metalSwordBought) return;
         SaveSystem.playerData.swordType = 1;
         swordAnimator.SetBool("MetalSword", true);
         swordAnimator.Play("MetalSwordIdle");
@@ -87,5 +169,19 @@ public class Customization : MonoBehaviour
         {
             EnableWoodSword();
         }
+    }
+
+    private IEnumerator PurchaseSuccess(float i)
+    {
+        shopResponse.text = "Purchase Successful!";
+        yield return new WaitForSecondsRealtime(i);
+        shopResponse.text = "";
+    }
+
+    private IEnumerator PurchaseFail(float i)
+    {
+        shopResponse.text = "Purchase Failed";
+        yield return new WaitForSecondsRealtime(i);
+        shopResponse.text = "";
     }
 }
