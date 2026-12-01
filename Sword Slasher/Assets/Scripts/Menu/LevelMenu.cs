@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.Properties;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -44,6 +43,9 @@ public class LevelMenu : MonoBehaviour
     [SerializeField] private Slider xpBar;
     [Header("Level Text")]
     [SerializeField] private TMP_Text lvTxt;
+
+    [Header("passive click")]
+    [SerializeField] private GameObject autoClickSword;
     private int previousLevelUpXp = 0;
 
     private float timer = 0f;
@@ -419,6 +421,7 @@ public class LevelMenu : MonoBehaviour
         xpPerClick = data.clickingXp;
         skillPoints = data.skillPoints;
         passiveClick = data.passiveClicks;
+        autoClickSword.SetActive(passiveClick > 0); // will only load the AutoClickSword when passiveClickes is greater then 0
         totalClicks = data.totalClicks;
         levelXp = data.levelXp;
         upgradesOwned = data.upgradesBought;
@@ -475,5 +478,9 @@ public class LevelMenu : MonoBehaviour
         {
             audioMixer.SetFloat("BGMvolume", volume);
         }
+    }
+    public void PassiveSword()
+    {
+        autoClickSword.SetActive(true);
     }
 }

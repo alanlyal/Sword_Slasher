@@ -36,7 +36,10 @@ public class UpgradeButton : MonoBehaviour
             //Apply Upgrade
             LevelMenu.Instance.xpPerClick += data.clickIncrease;
             LevelMenu.Instance.passiveClick += data.passiveClickIncrease;
-
+            if (data.passiveClickIncrease > 0)
+            {
+                LevelMenu.Instance.PassiveSword(); // AutoClickSword is in levelMenu
+            }
             //Increase Price
             currentPrice += data.priceIncrease;
             UpdateUI();
