@@ -1,9 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Button = UnityEngine.UI.Button;
 
 public class Customization : MonoBehaviour
@@ -18,6 +15,9 @@ public class Customization : MonoBehaviour
     [SerializeField] private Animator swordAnimator;
     [SerializeField] private GameObject metalSwordButton;
 
+
+    
+    // bought bools
     private bool bucketBought = false;
     private bool noteBought = false;
     private bool metalSwordBought = false;
@@ -47,13 +47,18 @@ public class Customization : MonoBehaviour
             EnableWoodSword();
         }
 
-        bucketButton.GetComponent<Button>().interactable = false;
-        noteButton.GetComponent<Button>().interactable = false;
-        metalSwordButton.GetComponent<Button>().interactable = false;
+        bucketButton.GetComponent<Button>().interactable = bucketBought;
+        noteButton.GetComponent<Button>().interactable = noteBought;
+        metalSwordButton.GetComponent<Button>().interactable = metalSwordBought;
 
-        bucketPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchase: {bucketPrice} Coins";
-        notePurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchase: {notePrice} Coins";
-        metalSwordPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchase: {metalSwordPrice} Coins";
+        bucketPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = bucketBought? "Purchased": $"Purchase: {bucketPrice} Coins";
+        notePurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = noteBought? "Purchased": $"Purchase: {notePrice} Coins";
+        metalSwordPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text =metalSwordBought?  "Purchased": $"Purchase: {metalSwordPrice} Coins";
+
+        bucketPurchaseButton.GetComponent<Button>().interactable = !bucketBought;
+        notePurchaseButton.GetComponent<Button>().interactable = !noteBought;
+        metalSwordPurchaseButton.GetComponent<Button>().interactable = !metalSwordBought;
+
         shopResponse.text = "";
     }
 
@@ -62,6 +67,7 @@ public class Customization : MonoBehaviour
         if (CoinManager.Instance.SpendCoins(bucketPrice))
         {
             bucketBought = true;
+            SaveSystem.playerData.cosmeticsBought.Add("bucket");
             bucketButton.GetComponent<Button>().interactable = true;
             bucketPurchaseButton.GetComponent<Button>().interactable = false;
             bucketPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchased!";
@@ -78,6 +84,7 @@ public class Customization : MonoBehaviour
         if (CoinManager.Instance.SpendCoins(notePrice))
         {
             noteBought = true;
+            SaveSystem.playerData.cosmeticsBought.Add("note");
             noteButton.GetComponent<Button>().interactable = true;
             notePurchaseButton.GetComponent<Button>().interactable = false;
             notePurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchased!";
@@ -94,6 +101,7 @@ public class Customization : MonoBehaviour
         if (CoinManager.Instance.SpendCoins(metalSwordPrice))
         {
             metalSwordBought = true;
+            SaveSystem.playerData.cosmeticsBought.Add("metalSword");
             metalSwordButton.GetComponent<Button>().interactable = true;
             metalSwordPurchaseButton.GetComponent<Button>().interactable = false;
             metalSwordPurchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = $"Purchased!";
@@ -146,7 +154,11 @@ public class Customization : MonoBehaviour
     }
     
     public void LoadSelectedOption()
-    { 
+    {
+
+        noteBought = SaveSystem.playerData.cosmeticsBought.Contains("note");
+        metalSwordBought = SaveSystem.playerData.cosmeticsBought.Contains("metalSword");
+        bucketBought = SaveSystem.playerData.cosmeticsBought.Contains("bucket");
         int savedOption = SaveSystem.playerData.custimization;
         if (savedOption== 1)
         {

@@ -80,6 +80,7 @@ public class LevelMenu : MonoBehaviour
             xpPerClick = 10;
             totalClicks = 0;
             previousLevelUpXp = 0; // resets the xpBar to 0 when the game starts
+            SaveSystem.playerData.cosmeticsBought.Clear(); // resets bought items
             ResetXpBar(); // resets the xpBar to mirror the current xp and level
             UpdateLvTxt();// reset the lv text on startup
         }
