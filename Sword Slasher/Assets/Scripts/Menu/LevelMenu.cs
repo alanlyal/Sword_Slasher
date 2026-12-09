@@ -523,6 +523,7 @@ public class LevelMenu : MonoBehaviour
         autoClickSword.SetActive(true);
     }
 
+    //Activates after daily timer hits 0
     private void DailyModeEnd()
     {
         isDailyMode = false;
@@ -534,6 +535,7 @@ public class LevelMenu : MonoBehaviour
 
         //Add xp bonus to main game
         int doubledXp = dailyXP * 2;
+        dailyXP = 0;
         data.xp += doubledXp;
 
         //increase level and skillpoints if doubledxp levels main game up
