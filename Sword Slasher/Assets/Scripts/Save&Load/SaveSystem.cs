@@ -4,6 +4,7 @@ public static class SaveSystem
 {
     public static PlayerData playerData = new PlayerData();
     public static bool isContinuing;
+    public static bool isDailyMode;
     private static string saveFile => Path.Combine(Application.persistentDataPath, "playerdata.json");
     public static void saveData()
     {
