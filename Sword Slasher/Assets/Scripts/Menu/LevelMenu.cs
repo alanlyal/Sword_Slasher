@@ -523,6 +523,7 @@ public class LevelMenu : MonoBehaviour
         autoClickSword.SetActive(true);
     }
 
+    //Activates after daily timer hits 0
     private void DailyModeEnd()
     {
         isDailyMode = false;
