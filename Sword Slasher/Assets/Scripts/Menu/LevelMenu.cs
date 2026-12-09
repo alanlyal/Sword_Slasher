@@ -38,6 +38,13 @@ public class LevelMenu : MonoBehaviour
     [SerializeField] public int totalPassiveClicks;
     [SerializeField] public int upgradesOwned;
 
+
+    //New Daily Stuff
+    [Header("Daily Mode")]
+    public bool isDailyMode = false;
+    public int dailyXP = 0;
+    //DailyTimerHere
+
     //allows the level menu to be called by other classes to use the public variables
     [Header("XP bar")]
     [SerializeField] private Slider xpBar;
@@ -66,11 +73,27 @@ public class LevelMenu : MonoBehaviour
 
     private void Start()
     {
-        if (SaveSystem.isContinuing)
+        isDailyMode = SaveSystem.isDailyMode;
+
+        //Reset Everything to Default for Daily Mode
+        if (isDailyMode)
+        {
+            level = 1;
+            levelXp = 100;
+            xp = 0;
+            xpPerClick = 10;
+            totalClicks = 0;
+            upgradesOwned = 0;
+            previousLevelUpXp = 0;
+            tutorialPanel.SetActive(false);
+        }
+
+        else if (SaveSystem.isContinuing)
         {
             LoadGame(SaveSystem.playerData);
             tutorialPanel.SetActive(false);
         }
+
         else
         {
             //ensuring the values are what they should be at start
@@ -84,6 +107,7 @@ public class LevelMenu : MonoBehaviour
             ResetXpBar(); // resets the xpBar to mirror the current xp and level
             UpdateLvTxt();// reset the lv text on startup
         }
+
         ResetXpBar();
         UpdateLvTxt();
         audioMixer.GetFloat("SFXvolume", out sfxValue);
@@ -118,6 +142,11 @@ public class LevelMenu : MonoBehaviour
                 totalPassiveClicks = 0;
             }
             timer -= interval;
+        }
+
+        if (isDailyMode)
+        {
+            //Daily Timer Stuff Here
         }
     }
 
@@ -233,7 +262,6 @@ public class LevelMenu : MonoBehaviour
         Cursor.visible = true;
     }
 
-
     public void CloseTutorialPanel()
     {
         tutorialPanel.SetActive(false);
@@ -318,6 +346,9 @@ public class LevelMenu : MonoBehaviour
 
     public void SaveGame()
     {
+        //Can't Save in Daily Mode
+        if (isDailyMode) return;
+
         var data = SaveSystem.playerData;
         data.level = level;
         data.xp = xp;
@@ -361,6 +392,13 @@ public class LevelMenu : MonoBehaviour
     public void AddXp(int i)
     {
         xp += i;
+
+        //Record dailyXp gained in Daily Mode
+        if (isDailyMode)
+        {
+            dailyXP += i;
+        }
+
         LevelUp();
         ResetXpBar();//resets the xp bar to mirror the current xp and level
         Debug.Log($"You have {xp} XP"); //turn into UI element later
@@ -483,5 +521,37 @@ public class LevelMenu : MonoBehaviour
     public void PassiveSword()
     {
         autoClickSword.SetActive(true);
+    }
+
+    private void DailyModeEnd()
+    {
+        isDailyMode = false;
+        SaveSystem.isDailyMode = false;
+
+        //Load Latest Save so nothing is overwritten
+        SaveSystem.LoadPlayerData();
+        var data = SaveSystem.playerData;
+
+        //Add xp bonus to main game
+        int doubledXp = dailyXP * 2;
+        data.xp += doubledXp;
+
+        //increase level and skillpoints if doubledxp levels main game up
+        while (data.xp >= data.levelXp && data.level < 20)
+        {
+            data.level++;
+            data.skillPoints++;
+            data.previousLevelUpXp = data.levelXp;
+
+            if (data.level < 20)
+            {
+                data.levelXp += data.levelXp + 100;
+            }
+        }
+
+        //Save and Return to main menu
+        SaveSystem.saveData();
+        Time.timeScale = 1f;
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
     }
 }

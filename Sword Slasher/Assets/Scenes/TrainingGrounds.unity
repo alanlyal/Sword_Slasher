@@ -4902,6 +4902,8 @@ MonoBehaviour:
   totalClicks: 0
   totalPassiveClicks: 0
   upgradesOwned: 0
+  isDailyMode: 0
+  dailyXP: 0
   xpBar: {fileID: 948101852}
   lvTxt: {fileID: 1710077499}
   autoClickSword: {fileID: 2119404130}
