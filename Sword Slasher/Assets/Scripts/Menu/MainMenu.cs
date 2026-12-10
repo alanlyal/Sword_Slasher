@@ -141,6 +141,8 @@ public class MainMenu : MonoBehaviour
     }
     public void OpenChallenge()
     {
+        SaveSystem.isDailyMode = true;
+        Time.timeScale = 1f;
         SceneManager.LoadScene("CountDownChallenge");
     }
 }
