@@ -28,6 +28,10 @@ public class MainMenu : MonoBehaviour
 
     public void Start()
     {
+        // these 2 lines are here for when the player comes back from the challenge as it disables the cursor before
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
         SaveSystem.LoadPlayerData();
         LevelTextRefresh();
 
@@ -134,5 +138,9 @@ public class MainMenu : MonoBehaviour
     {
         updateTitle.text = title;
         updateInfo.text = info;
+    }
+    public void OpenChallenge()
+    {
+        SceneManager.LoadScene("CountDownChallenge");
     }
 }

@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
-
+using UnityEngine.SceneManagement;
 public class LevelMenu : MonoBehaviour
 {
     [Header("UI Panels")]
@@ -524,8 +524,10 @@ public class LevelMenu : MonoBehaviour
     }
 
     //Activates after daily timer hits 0
-    private void DailyModeEnd()
+    public void DailyModeEnd()   //changed it from private to public
     {
+        //adding a Debug.log to check to see if the double xp worked before
+        Debug.Log($"Before the challenge {SaveSystem.playerData.xp}");
         isDailyMode = false;
         SaveSystem.isDailyMode = false;
 
@@ -550,10 +552,18 @@ public class LevelMenu : MonoBehaviour
                 data.levelXp += data.levelXp + 100;
             }
         }
-
         //Save and Return to main menu
         SaveSystem.saveData();
         Time.timeScale = 1f;
-        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("MainMenu"); // updated this as you have using sceneManager at the top 
+        //adding a Debug.log to check to see if the double xp worked after
+        Debug.Log($"DailyChallenge has ended. Exp earn in the challenge = {dailyXP} applying the double = {doubledXp}. after challenge {SaveSystem.playerData.xp} ");
+    }
+    public void OpenChallenge()
+    {
+        SaveGame();
+        SaveSystem.isDailyMode = true;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("CountDownChallenge");
     }
 }
