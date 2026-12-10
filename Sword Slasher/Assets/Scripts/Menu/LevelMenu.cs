@@ -71,6 +71,11 @@ public class LevelMenu : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        instance = this;
+    }
+
     private void Start()
     {
         isDailyMode = SaveSystem.isDailyMode;
@@ -117,7 +122,7 @@ public class LevelMenu : MonoBehaviour
         MusicManager.Play("GameplayMusic");
 
         //Never Show Tutorial on Continue
-        if (!SaveSystem.isContinuing && PlayerPrefs.GetInt("ShowTutorial") == 1)
+        if (!SaveSystem.isContinuing && PlayerPrefs.GetInt("ShowTutorial") == 1 || !SaveSystem.isDailyMode)
         {
             OpenTutorialPanel();
         }
@@ -537,6 +542,8 @@ public class LevelMenu : MonoBehaviour
 
         //Add xp bonus to main game
         int doubledXp = dailyXP * 2;
+        //adding a Debug.log to check to see if the double xp worked after
+        Debug.Log($"DailyChallenge has ended. Exp earn in the challenge = {dailyXP} applying the double = {doubledXp}.");
         dailyXP = 0;
         data.xp += doubledXp;
 
@@ -553,15 +560,13 @@ public class LevelMenu : MonoBehaviour
             }
         }
         //Save and Return to main menu
+        Debug.Log($"XP After Challenge: {SaveSystem.playerData.xp} ");
         SaveSystem.saveData();
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu"); // updated this as you have using sceneManager at the top 
-        //adding a Debug.log to check to see if the double xp worked after
-        Debug.Log($"DailyChallenge has ended. Exp earn in the challenge = {dailyXP} applying the double = {doubledXp}. after challenge {SaveSystem.playerData.xp} ");
     }
     public void OpenChallenge()
     {
-        SaveGame();
         SaveSystem.isDailyMode = true;
         Time.timeScale = 1f;
         SceneManager.LoadScene("CountDownChallenge");
