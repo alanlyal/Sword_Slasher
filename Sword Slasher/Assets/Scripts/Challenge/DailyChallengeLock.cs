@@ -6,7 +6,6 @@ using UnityEngine.UI;
 public class DailyChallengeLock : MonoBehaviour
 {
     [SerializeField] private Button enterButton;
-    [SerializeField] private bool isDailyMode;
 
     [Header("Optional")]
     [SerializeField] private TMP_Text cooldownLabel;
@@ -14,6 +13,8 @@ public class DailyChallengeLock : MonoBehaviour
     [SerializeField] private float refreshInterval = 1f;
 
     private float timer;
+
+    private static bool DailyLockEnabled => SaveSystem.isDailyMode;
 
     private DateTime NextAvailableUtc =>
         new DateTime(SaveSystem.playerData.dailyChallengeNextAvailableUtcTicks, DateTimeKind.Utc);
@@ -33,7 +34,7 @@ public class DailyChallengeLock : MonoBehaviour
 
     public void MarkUsed()
     {
-        if (!isDailyMode || !IsAvailable) return;
+        if (!DailyLockEnabled || !IsAvailable) return;
         SaveSystem.playerData.dailyChallengeNextAvailableUtcTicks = NextDailyReset(DateTime.UtcNow).Ticks;
         SaveSystem.saveData();
         Refresh();
