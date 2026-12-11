@@ -20,4 +20,5 @@ public class PlayerData
     public int swordType = 0;
     public int coins = 0;
     public List<string> cosmeticsBought = new();
+    public long dailyChallengeNextAvailableUtcTicks;
 }
