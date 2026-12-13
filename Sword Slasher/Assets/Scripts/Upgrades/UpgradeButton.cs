@@ -16,6 +16,7 @@ public class UpgradeButton : MonoBehaviour
     public TMP_Text priceText;
     public TMP_Text ownedText;
     public TMP_Text descriptionText;
+    
 
     private void Start()
     {

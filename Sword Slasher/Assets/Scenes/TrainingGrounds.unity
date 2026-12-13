@@ -4907,6 +4907,7 @@ MonoBehaviour:
   xpBar: {fileID: 948101852}
   lvTxt: {fileID: 1710077499}
   autoClickSword: {fileID: 2119404130}
+  autoClickAnimator: {fileID: 2119404133}
 --- !u!4 &541325873
 Transform:
   m_ObjectHideFlags: 0
@@ -18818,6 +18819,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2119404132}
   - component: {fileID: 2119404131}
+  - component: {fileID: 2119404133}
   m_Layer: 0
   m_Name: AutoClickSword
   m_TagString: Untagged
@@ -18900,6 +18902,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2119404133
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119404130}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 28e69a165ca239a49be47ebb49d8579c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2121075350
 GameObject:
   m_ObjectHideFlags: 0
