@@ -61,6 +61,10 @@ public class UpgradeButton : MonoBehaviour
         amountOwned = owned;
         currentPrice = data.basePrice + data.priceIncrease * owned;
         UpdateUI();
+        if (owned > 0 && data.passiveClickIncrease > 0)
+        {
+            LevelMenu.Instance.PassiveSword();
+        }
     }
 }
 

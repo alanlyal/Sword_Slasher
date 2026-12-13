@@ -11584,7 +11584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 602e29dbbe00c4d41ac47a8ba376fc24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeTImer
-  endTime: 10
+  endTime: 60
   TimerTxt: {fileID: 1410438389}
 --- !u!1 &1326339365
 GameObject:
