@@ -53,6 +53,7 @@ public class LevelMenu : MonoBehaviour
 
     [Header("passive click")]
     [SerializeField] private GameObject autoClickSword;
+    [SerializeField] private Animator autoClickAnimator;
     private int previousLevelUpXp = 0;
 
     private float timer = 0f;
@@ -146,6 +147,12 @@ public class LevelMenu : MonoBehaviour
                 AddXp(passiveXP);
                 totalPassiveClicks = 0;
             }
+
+            if (autoClickAnimator.speed != 1 * passiveClick)
+            {
+                autoClickAnimator.speed = 1 * passiveClick;
+            }
+            
             timer -= interval;
         }
 
