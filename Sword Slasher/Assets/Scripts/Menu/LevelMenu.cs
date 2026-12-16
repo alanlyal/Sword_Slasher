@@ -17,6 +17,7 @@ public class LevelMenu : MonoBehaviour
     [SerializeField] private GameObject LeaderBoardPanel;
     [SerializeField] private GameObject ShopPanel;
     [SerializeField] private GameObject ExtraPanel;
+    [SerializeField] private GameObject ChallengeOverPanel;
 
     [Header("Audio")]
     [SerializeField] private Slider sfxSlider;
@@ -84,6 +85,7 @@ public class LevelMenu : MonoBehaviour
         //Reset Everything to Default for Daily Mode
         if (isDailyMode)
         {
+            tutorialPanel.SetActive(false);
             level = 1;
             levelXp = 100;
             xp = 0;
@@ -91,7 +93,6 @@ public class LevelMenu : MonoBehaviour
             totalClicks = 0;
             upgradesOwned = 0;
             previousLevelUpXp = 0;
-            tutorialPanel.SetActive(false);
         }
 
         else if (SaveSystem.isContinuing)
@@ -221,7 +222,7 @@ public class LevelMenu : MonoBehaviour
     public void MainMenu()
     {
         Time.timeScale = 1f;
-        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("MainMenu");
     }
     public void OpenStatPanel()
     {
@@ -354,6 +355,13 @@ public class LevelMenu : MonoBehaviour
         gamePanel.SetActive(true);
         Time.timeScale = 1f;
         Cursor.visible = false;
+    }
+
+    public void OpenChallengeOverPanel()
+    {
+        ChallengeOverPanel.SetActive(true);
+        Time.timeScale = 0f;
+        Cursor.visible = true;
     }
 
     public void SaveGame()
@@ -570,7 +578,7 @@ public class LevelMenu : MonoBehaviour
         Debug.Log($"XP After Challenge: {SaveSystem.playerData.xp} ");
         SaveSystem.saveData();
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu"); // updated this as you have using sceneManager at the top 
+        OpenChallengeOverPanel();
     }
     public void OpenChallenge()
     {

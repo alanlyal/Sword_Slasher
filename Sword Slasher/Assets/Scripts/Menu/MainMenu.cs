@@ -43,12 +43,12 @@ public class MainMenu : MonoBehaviour
         tutorialToggle.isOn = PlayerPrefs.GetInt("ShowTutorial") == 1;
         
         //hardcoded update for now as we are unlikely to update a live version of this game
-        SetUpdateText("Release 2: Iteration 2",
-            $"- Added toggle for the tutorial \n" + 
-            $"- Added Sword Customization \n" + 
-            $"- Added Leaderboard \n" +
-            $"- Added update log \n" +
-            $"- Added quests");
+        SetUpdateText("Release 3:",
+            $"- Added New Shop \n" + 
+            $"- Added Extras Menu \n" + 
+            $"- Added Passive Sword Click Animation \n" +
+            $"- Added Daily Challenge \n" +
+            $"- Revamped UI Layout");
     }
 
     public void LevelTextRefresh()
